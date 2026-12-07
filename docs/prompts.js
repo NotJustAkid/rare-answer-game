@@ -224,4 +224,6 @@ const prompts = [
       { name: "창업지원센터", score: 95 }
     ]
   }
-];
+]
+prompts.forEach(function (p, i) { p.id = i + 1; });
+;
