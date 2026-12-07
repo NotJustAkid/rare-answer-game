@@ -139,12 +139,13 @@ async function sendAnswer(promptId, answer, index) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ promptId: promptId, answer: answer })
     });
-    if (!response.ok) return;
+     if (!response.ok) return;
     const data = await response.json();
     results[index].same = data.same;
     results[index].players = data.total;
-    feedbackEl.textContent += " · " + data.total + "명 중 " + data.same + "명이 같은 답";
-    sendAnswer(rounds[current].id, answerEl.value, results.length - 1);
+    if (current === index) {
+      feedbackEl.textContent += " · " + data.total + "명 중 " + data.same + "명이 같은 답";
+    }
   } catch (error) {
   }
 }
@@ -162,6 +163,7 @@ function submitAnswer() {
   });
   total = total + result.score;
   feedbackEl.textContent = result.label + " · " + result.score + "점";
+  sendAnswer(rounds[current].id, answerEl.value, results.length - 1);
  if (current === rounds.length - 1) {
     submitBtn.textContent = "결과 보기";
   } else {
