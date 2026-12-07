@@ -41,6 +41,9 @@ if (!data || !data.results || data.results.length === 0) {
     const l = document.createElement("div");
     l.className = "l";
     l.textContent = r.label;
+        if (r.players) {
+      l.textContent += " · " + r.players + "명 중 " + r.same + "명이 같은 답";
+    }
 
     li.appendChild(q);
     li.appendChild(a);
