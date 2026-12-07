@@ -144,6 +144,7 @@ async function sendAnswer(promptId, answer, index) {
     results[index].same = data.same;
     results[index].players = data.total;
     feedbackEl.textContent += " · " + data.total + "명 중 " + data.same + "명이 같은 답";
+    sendAnswer(rounds[current].id, answerEl.value, results.length - 1);
   } catch (error) {
   }
 }
