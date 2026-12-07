@@ -131,6 +131,23 @@ function tick() {
   }
 }
 
+async function sendAnswer(promptId, answer, index) {
+  if (answer.trim() === "") return;
+  try {
+    const response = await fetch("/api/answer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ promptId: promptId, answer: answer })
+    });
+    if (!response.ok) return;
+    const data = await response.json();
+    results[index].same = data.same;
+    results[index].players = data.total;
+    feedbackEl.textContent += " · " + data.total + "명 중 " + data.same + "명이 같은 답";
+  } catch (error) {
+  }
+}
+
 function submitAnswer() {
   clearInterval(timerId);
   answering = false;
