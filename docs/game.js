@@ -1,8 +1,11 @@
+const MAX_SCORE = ROUNDS * 100;
+const METERS_PER_POINT = 10;
 const TIME_LIMIT = 30;
 const DEFAULT_SCORE = 5;
 const ROUNDS = 5;
 const rounds = prompts.slice().sort(() => Math.random() - 0.5).slice(0, ROUNDS);
 
+let shownMeters = 0;
 let current = 0;
 let total = 0;
 let timeLeft = TIME_LIMIT;
@@ -19,7 +22,27 @@ const feedbackEl = document.getElementById("feedback");
 const gameBox = document.getElementById("game");
 const finalBox = document.getElementById("finalBox");
 const finalScoreEl = document.getElementById("finalScore");
+const depthValueEl = document.getElementById("depthValue");
 
+function updateDepth(score) {
+  const ratio = Math.min(score / MAX_SCORE, 1);
+  document.documentElement.style.setProperty("--depth", ratio);
+
+  if (!depthValueEl) return;
+  const start = shownMeters;
+  const target = score * METERS_PER_POINT;
+  const startTime = performance.now();
+  const duration = 1200;
+
+  function step(now) {
+    const t = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    shownMeters = Math.round(start + (target - start) * eased);
+    depthValueEl.textContent = shownMeters.toLocaleString() + "m";
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
 function clean(text) {
   return text.replace(/\s+/g, "").toLowerCase();
 }
@@ -162,6 +185,7 @@ function submitAnswer() {
     label: result.label
   });
   total = total + result.score;
+  updateDepth(total);
   feedbackEl.textContent = result.label + " · " + result.score + "점";
   sendAnswer(rounds[current].id, answerEl.value, results.length - 1);
  if (current === rounds.length - 1) {
