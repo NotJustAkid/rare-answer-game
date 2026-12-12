@@ -385,17 +385,29 @@ input:focus {
 .answer-list .a { font-weight: bold; }
 .answer-list .l { font-size: 13px; color: var(--cyan); }
 
-@media (max-width: 720px) {
-  .depth-meter {
-    top: 12px;
-    right: 12px;
-    transform: none;
-    flex-direction: row;
-    background: rgba(5, 10, 20, 0.75);
-    border: 1px solid rgba(77, 227, 255, 0.35);
-    padding: 4px 10px;
+@media (max-width: 860px) {
+body {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 20px;
   }
-  .depth-track { display: none; }
+  .top-bar,
+  .side-stats {
+    position: static;
+    transform: none;
+    margin-bottom: 12px;
+  }
+  .side-stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .diver-sprite {
+    width: 44px;
+    height: 44px;
+    margin-top: 0;
+  }
+  .depth-meter { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
