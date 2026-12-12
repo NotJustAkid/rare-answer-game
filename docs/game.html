@@ -8,6 +8,21 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ocean-bg" aria-hidden="true">
+    <div class="depth-line" style="top: 130vh;">1,000m · 중층</div>
+    <div class="depth-line" style="top: 210vh;">2,000m · 점심해</div>
+    <div class="depth-line" style="top: 290vh;">3,000m · 심해</div>
+    <div class="depth-line" style="top: 370vh;">4,000m · 초심해</div>
+    <div class="depth-line" style="top: 450vh;">5,000m · 해구</div>
+  </div>
+
+  <aside class="depth-meter" aria-label="현재 수심">
+    <div class="depth-track">
+      <div class="depth-fill"></div>
+      <div class="depth-dot"></div>
+    </div>
+    <span id="depthValue" class="depth-label">0m</span>
+  </aside>
   <main class="card">
     <div id="game">
       <p class="status">
