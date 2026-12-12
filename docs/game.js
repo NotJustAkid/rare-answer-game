@@ -1,8 +1,8 @@
+const ROUNDS = 5;
 const MAX_SCORE = ROUNDS * 100;
 const METERS_PER_POINT = 10;
 const TIME_LIMIT = 30;
 const DEFAULT_SCORE = 5;
-const ROUNDS = 5;
 const rounds = prompts.slice().sort(() => Math.random() - 0.5).slice(0, ROUNDS);
 
 let shownMeters = 0;
@@ -23,6 +23,21 @@ const gameBox = document.getElementById("game");
 const finalBox = document.getElementById("finalBox");
 const finalScoreEl = document.getElementById("finalScore");
 const depthValueEl = document.getElementById("depthValue");
+const remainingEl = document.getElementById("remaining");
+const scoreValueEl = document.getElementById("scoreValue");
+const meterDepthEl = document.getElementById("meterDepth");
+const diverEl = document.getElementById("diver");
+const rankNameEl = document.getElementById("rankName");
+const barFillEl = document.getElementById("barFill");
+
+function getCreature(score) {
+  if (score >= 425) return { img: "krill-gold.svg", name: "전설의 크릴" };
+  if (score >= 325) return { img: "rare.svg", name: "희귀 수집가" };
+  if (score >= 225) return { img: "deepcut.svg", name: "개성파" };
+  if (score >= 125) return { img: "tooclever.svg", name: "무난한 선택" };
+  if (score >= 50) return { img: "schooler.svg", name: "대중적인 감각" };
+  return { img: "plankton.svg", name: "플랑크톤" };
+}
 
 function updateDepth(score) {
   const ratio = Math.min(score / MAX_SCORE, 1);
