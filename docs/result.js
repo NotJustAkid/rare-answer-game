@@ -1,8 +1,10 @@
-function gameTier(average) {
-  if (average >= 70) return "희귀 수집가";
-  if (average >= 45) return "개성파";
-  if (average >= 20) return "무난한 선택";
-  return "대중적인 감각";
+function gameCreature(average) {
+  if (average >= 85) return { img: "krill-gold.svg", name: "전설의 크릴" };
+  if (average >= 65) return { img: "rare.svg", name: "희귀 수집가" };
+  if (average >= 45) return { img: "deepcut.svg", name: "개성파" };
+  if (average >= 25) return { img: "tooclever.svg", name: "무난한 선택" };
+  if (average >= 10) return { img: "schooler.svg", name: "대중적인 감각" };
+  return { img: "plankton.svg", name: "플랑크톤" };
 }
 
 let data = null;
