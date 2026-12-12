@@ -19,8 +19,83 @@ body {
   color: var(--foam);
   overflow-x: hidden;
 }
+.top-bar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 20px;
+  background: rgba(11, 24, 43, 0.9);
+  border: 2px solid rgba(77, 227, 255, 0.35);
+  font-size: 18px;
+}
 
-/* 5-screen-tall ocean that scrolls UP as --depth goes from 0 to 1 */
+#round {
+  font-family: "VT323", monospace;
+  font-size: 24px;
+  color: var(--cyan);
+}
+
+#remaining {
+  color: var(--muted);
+}
+
+/* left: depth, score & evolving creature */
+.side-stats {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-box {
+  width: 120px;
+  padding: 10px 14px;
+  background: rgba(11, 24, 43, 0.9);
+  border: 2px solid rgba(77, 227, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-family: "VT323", monospace;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-family: "VT323", monospace;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.stat-value.cyan { color: var(--cyan); }
+.stat-value.pink { color: var(--pink); }
+
+.diver-sprite {
+  width: 64px;
+  height: 64px;
+  margin-top: 4px;
+  image-rendering: pixelated;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 0 10px rgba(77, 227, 255, 0.45));
+}
+
+.rank-name {
+  font-size: 14px;
+  color: var(--gold);
+}
 .ocean-bg {
   position: fixed;
   top: 0;
@@ -117,7 +192,6 @@ body::after {
   text-align: center;
 }
 
-/* right-side Krillion-style depth meter */
 .depth-meter {
   position: fixed;
   right: 24px;
@@ -303,7 +377,6 @@ input:focus {
 .answer-list .a { font-weight: bold; }
 .answer-list .l { font-size: 13px; color: var(--cyan); }
 
-/* keep mobile uncluttered */
 @media (max-width: 720px) {
   .depth-meter {
     top: 12px;
