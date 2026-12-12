@@ -40,6 +40,12 @@ function getCreature(score) {
 }
 
 function updateDepth(score) {
+  scoreValueEl.textContent = score;
+
+  const creature = getCreature(score);
+  diverEl.src = creature.img;
+  diverEl.alt = creature.name;
+  rankNameEl.textContent = creature.name;
   const ratio = Math.min(score / MAX_SCORE, 1);
   document.documentElement.style.setProperty("--depth", ratio);
 
@@ -53,7 +59,11 @@ function updateDepth(score) {
     const t = Math.min((now - startTime) / duration, 1);
     const eased = 1 - Math.pow(1 - t, 3);
     shownMeters = Math.round(start + (target - start) * eased);
-    depthValueEl.textContent = shownMeters.toLocaleString() + "m";
+    
+    const text = shownMeters.toLocaleString() + "m";
+    depthValueEl.textContent = text;
+    if (meterDepthEl) meterDepthEl.textContent = text;
+    
     if (t < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
@@ -147,6 +157,9 @@ function scoreAnswer(input, answers) {
 }
 
 function showPrompt() {
+  remainingEl.textContent = "남은 문제 " + (rounds.length - current);
+  barFillEl.style.width = "100%";
+  gameBox.classList.remove("hot");
   const p = rounds[current];
   answering = true;
   roundEl.textContent = (current + 1) + " / " + rounds.length;
@@ -164,6 +177,8 @@ function showPrompt() {
 function tick() {
   timeLeft = timeLeft - 1;
   timerEl.textContent = timeLeft + "초";
+  barFillEl.style.width = (timeLeft / TIME_LIMIT) * 100 + "%";
+  gameBox.classList.toggle("hot", timeLeft <= 5);
   if (timeLeft <= 0) {
     submitAnswer();
   }
@@ -189,6 +204,7 @@ async function sendAnswer(promptId, answer, index) {
 }
 
 function submitAnswer() {
+  remainingEl.textContent = "남은 문제 " + (rounds.length - current - 1);
   clearInterval(timerId);
   answering = false;
   answerEl.disabled = true;
@@ -229,7 +245,7 @@ submitBtn.addEventListener("click", function () {
 });
 
 answerEl.addEventListener("keydown", function (event) {
-  if (event.key === "Enter" && answering) {
+  if (event.key === "Enter" && !event.isComposing && answering) {
     submitAnswer();
   }
 });
