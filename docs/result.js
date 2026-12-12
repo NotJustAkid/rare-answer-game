@@ -35,7 +35,13 @@ if (!data || !data.results || data.results.length === 0) {
       document.documentElement.style.setProperty("--depth", finalDepth);
     });
   });
-  document.getElementById("gameTier").textContent = gameTier(average);
+  const creature = gameCreature(data.total / data.results.length);
+  document.getElementById("gameTier").textContent = creature.name;
+  const spriteEl = document.getElementById("resultSprite");
+  if (spriteEl) {
+    spriteEl.src = creature.img;
+    spriteEl.alt = creature.name;
+  }
   document.getElementById("averageText").textContent =
     data.results.length + "문제 평균 " + average + "점";
 
