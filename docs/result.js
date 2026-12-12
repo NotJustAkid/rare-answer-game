@@ -22,6 +22,17 @@ if (!data || !data.results || data.results.length === 0) {
 
   const average = Math.round(data.total / data.results.length);
   document.getElementById("totalScore").textContent = data.total;
+  const maxScore = data.results.length * 100;
+  const finalDepth = Math.min(data.total / maxScore, 1);
+  const depthValueEl = document.getElementById("depthValue");
+  if (depthValueEl) {
+    depthValueEl.textContent = (data.total * 10).toLocaleString() + "m";
+  }
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.documentElement.style.setProperty("--depth", finalDepth);
+    });
+  });
   document.getElementById("gameTier").textContent = gameTier(average);
   document.getElementById("averageText").textContent =
     data.results.length + "문제 평균 " + average + "점";
