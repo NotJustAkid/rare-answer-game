@@ -90,6 +90,7 @@ body {
   image-rendering: pixelated;
   transform: scaleX(-1);
   filter: drop-shadow(0 0 10px rgba(77, 227, 255, 0.45));
+  animation: float 3.5s ease-in-out infinite;
 }
 
 .rank-name {
@@ -409,7 +410,12 @@ body {
   }
   .depth-meter { display: none; }
 }
-
+@keyframes float {
+  0%, 100% { transform: scaleX(-1) translate(0, 0) rotate(0deg); }
+  25%      { transform: scaleX(-1) translate(6px, -8px) rotate(4deg); }
+  50%      { transform: scaleX(-1) translate(0, -12px) rotate(-3deg); }
+  75%      { transform: scaleX(-1) translate(-6px, -5px) rotate(3deg); }
+}
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
