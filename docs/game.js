@@ -2,7 +2,7 @@ const ROUNDS = 5;
 const MAX_SCORE = ROUNDS * 100;
 const METERS_PER_POINT = 10;
 const TIME_LIMIT = 30;
-const DEFAULT_SCORE = 5;
+const DEFAULT_SCORE = 0;
 const rounds = prompts.slice().sort(() => Math.random() - 0.5).slice(0, ROUNDS);
 
 let shownMeters = 0;
