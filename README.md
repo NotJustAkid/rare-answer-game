@@ -1,5 +1,6 @@
 ## Project Structure
 
+```text
 koreallion.onrender.com/
 ├── /                             index.html (시작 화면: 제목, 게임 방법, 시작 버튼)
 │   └── 게임 시작                  /game.html 이동
@@ -28,7 +29,7 @@ koreallion.onrender.com/
     ├── result.js                 sessionStorage 결과 파싱 및 화면 렌더링
     └── *.svg (6종)               6단계 진화 픽셀 아트 (plankton ~ krill-gold)
 
-```text
+
 rare-answer-game/
 ├── server.js                     Node.js + Express web server & REST API
 ├── package.json                  Express dependency & start script (npm start)
